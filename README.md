@@ -15,7 +15,14 @@ Forensix is a financial forensics platform designed for fraud detection and fina
 
 ## Quick Start
 
-### 1. Backend
+### One-Click Start (Both Services)
+
+- **PowerShell**: `.\run.ps1`
+- **Command Prompt / Double Click**: `run.bat`
+
+### Manual Start
+
+#### 1. Backend
 
 ```powershell
 cd Transaction-Analysis-Engine/backend
@@ -24,7 +31,7 @@ py -m scripts.seed_data
 python -m uvicorn app.main:app --reload --port 8000
 ```
 
-### 2. Frontend
+#### 2. Frontend
 
 ```powershell
 cd Transaction-Analysis-Engine/frontend
@@ -33,3 +40,4 @@ npm run dev
 ```
 
 Dashboard runs on `http://localhost:5173` and connects to API on `http://localhost:8000`.
+
