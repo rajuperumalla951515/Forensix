@@ -6,9 +6,9 @@ The existing FastAPI transaction-analysis backend is retained separately and is 
 
 ## Project Structure
 
-- [`Transaction-Analysis-Engine/`](./Transaction-Analysis-Engine)
-  - [`frontend/`](./Transaction-Analysis-Engine/frontend): Digital evidence investigation workstation
-  - [`backend/`](./Transaction-Analysis-Engine/backend): Existing transaction-analysis API, not connected to the frontend
+- [`Digital-Evidence-Forensics/`](./Digital-Evidence-Forensics)
+  - [`frontend/`](./Digital-Evidence-Forensics/frontend): Digital evidence investigation workstation
+  - [`backend/`](./Digital-Evidence-Forensics/backend): Existing transaction-analysis API, not connected to the frontend
 
 ## Quick Start
 
@@ -24,7 +24,7 @@ The runner starts the retained backend and frontend, but the frontend currently 
 #### 1. Backend
 
 ```powershell
-cd Transaction-Analysis-Engine/backend
+cd Digital-Evidence-Forensics/backend
 py -m pip install -r requirements.txt
 py -m scripts.seed_data
 python -m uvicorn app.main:app --reload --port 8000
@@ -33,7 +33,7 @@ python -m uvicorn app.main:app --reload --port 8000
 #### 2. Frontend
 
 ```powershell
-cd Transaction-Analysis-Engine/frontend
+cd Digital-Evidence-Forensics/frontend
 npm install
 npm run dev
 ```
