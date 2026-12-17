@@ -1,6 +1,6 @@
 # Fraud Detection Hub
 
-Production-oriented local stack: **FastAPI** (PostgreSQL + Neo4j), **React** dashboard, **JWT** auth with **admin** and **investigator** roles, rule-based + **Isolation Forest** risk scoring, and a **Cytoscape-compatible** fund-flow graph API.
+The backend remains a transaction-analysis service: **FastAPI** (PostgreSQL + Neo4j), JWT auth, rule-based + **Isolation Forest** risk scoring, and a **Cytoscape-compatible** fund-flow graph API. The frontend directory now contains a separate digital-evidence investigation demo and does not call these APIs.
 
 ## Prerequisites
 
@@ -24,13 +24,7 @@ Create database `fraud_db` (or set `DATABASE_URL` accordingly).
 | `JWT_SECRET` | HS256 signing secret (long random in prod) | `change-me-in-production-use-long-random-string` |
 | `CORS_ORIGIN` | Allowed UI origin | `http://localhost:5173` |
 
-**Frontend** — `frontend/.env`:
-
-```env
-VITE_API_BASE_URL=http://localhost:8000/api
-```
-
-All REST paths below are relative to that base (e.g. full URL `http://localhost:8000/api/dashboard/kpis`).
+The frontend in this repository is demo-only and does not use the backend API. REST paths below document the retained backend service.
 
 ## Run commands
 
@@ -99,7 +93,7 @@ On first API startup, **demo users** are created if the `users` table is empty:
 - `backend/app/models/` — SQLAlchemy entities (`customers`, `transactions`, `alerts`, `cases`, `users`).
 - `backend/app/services/` — `fraud_service` (rules + Isolation Forest batch scoring), `graph_service` (Cytoscape JSON).
 
-## API (must match dashboard)
+## Backend API
 
 Protected routes require header: `Authorization: Bearer <token>` (login/signup only are public among business APIs).
 
